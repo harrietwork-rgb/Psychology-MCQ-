@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psych Study</title>
+<style>
+:root{--bg:#fdf1f5;--sky:#f8c4d8;--card:#fffafc;--ink:#2d2140;--mute:#6f5f86;--line:#f0d3df;--acc:#6a4fa3;--accbg:#efe7fa;--ok:#23795e;--okbg:#dcf2e6;--bad:#c13a65;--badbg:#fde1e8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1730;--sky:#4b2a58;--card:#2a2140;--ink:#fdeef5;--mute:#c4aed4;--line:#45385f;--acc:#f4a3c1;--accbg:#4a3468;--ok:#8fd9b0;--okbg:#1d3a33;--bad:#ff8fa8;--badbg:#4a2236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1730;--sky:#4b2a58;--card:#2a2140;--ink:#fdeef5;--mute:#c4aed4;--line:#45385f;--acc:#f4a3c1;--accbg:#4a3468;--ok:#8fd9b0;--okbg:#1d3a33;--bad:#ff8fa8;--badbg:#4a2236;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--sky),var(--bg) 380px) no-repeat var(--bg);color:var(--ink);font:16px/1.5 ui-rounded,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:80px}
+select{width:auto;max-width:100%}
+.bar input[type=text]{width:150px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:root[data-theme="dark"] button.pri{color:#0f1520}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.pri{color:#0f1520}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mute)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.face{min-height:200px;display:flex;flex-direction:column;justify-content:center;white-space:pre-wrap;font-size:20px}
+.face .ans{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);color:var(--ok);font-weight:600}
+.mute{color:var(--mute);font-size:14px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rate button{padding:12px 4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row input[type=radio]{width:auto}
+.list .item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--mute);display:block}
+.tag{font-size:12px;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;border-radius:0}
+.seg button.on{background:var(--accbg);color:var(--acc);font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#f08fb2,#f3d35c,#5db3a8)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{min-height:72px;text-align:left;padding:10px;font-size:14px;overflow:hidden}.tile.sel{border-color:var(--acc);background:var(--accbg)}.tile.gone{visibility:hidden}.tile.bad{border-color:var(--bad);background:var(--badbg)}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}.q.ok{border-left:4px solid var(--ok);padding-left:10px}.q.bad{border-left:4px solid var(--bad);padding-left:10px}
+.bub{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap;max-width:92%}.bub.u{background:var(--accbg);margin-left:auto}.bub.a{background:var(--bg);border:1px solid var(--line)}#msgs{max-height:55vh;overflow-y:auto}
+label.ck{display:inline-flex;gap:6px;align-items:center;margin-right:12px}.gsum{white-space:pre-wrap;margin-top:10px}
+@media print{.bar,.tabs,.noprint{display:none}}
+.bs{fill:var(--acc)}.tx{fill:var(--mute);font-size:11px;font-family:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:10px}.stat b{display:block;font-size:22px}
+.hero{position:relative;border-radius:14px;overflow:hidden;margin:4px 0 14px;height:96px}.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero h1{position:relative;margin:0;padding:14px 16px;color:#2d2140;font-size:26px}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><svg viewBox="0 0 640 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a3c1"/><stop offset=".75" stop-color="#fbd3d9"/><stop offset="1" stop-color="#fbe19a"/></linearGradient></defs><rect width="640" height="110" fill="url(#sk)"/><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"><path d="M240 40c30-30 80-20 80 10s-45 30-55 10 20-30 35-15"/><path d="M390 30c40-35 110-15 100 25s-70 35-80 5 30-35 50-15"/></g><circle cx="590" cy="30" r="20" fill="#f6dc6b"/><circle cx="590" cy="30" r="12" fill="none" stroke="#fff3b0" stroke-width="3"/><path d="M0 92c60-30 120-30 190-8s120-34 210-30 160 24 240-6v62H0z" fill="#6f5aa8"/><path d="M0 104c80-20 150-10 230-2s150-14 410-4v12H0z" fill="#4c9aa0"/></svg><h1>Psych Study</h1></div>
+<div class="bar">
+  <select id="deck" aria-label="Deck"></select>
+  <input type="text" id="nd" placeholder="New deck name">
+  <button id="adddeck">Add deck</button>
+  <label class="ck"><input type="checkbox" id="starOnly"> Starred only</label>
+  <span id="sync" class="mute"></span>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="main"></div>
+</div>
+<script>
+var KEY='psychstudy.v1',S={cards:[],decks:['General'],deck:'General'};
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+function save(){S.mt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(db){clearTimeout(syncT);syncT=setTimeout(push,2500)}}
+function $(s){return document.querySelector(s)}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function today(){return Math.floor(Date.now()/864e5)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function deckCards(){var a=S.cards.filter(function(c){return c.deck===S.deck});return S.star&&view!=='cards'&&view!=='data'?a.filter(function(c){return c.star}):a}
+function byId(id){return S.cards.filter(function(c){return c.id===id})[0]}
+function newCard(o){return Object.assign({id:uid(),deck:S.deck,type:'fc',q:'',a:'',opts:[],correct:0,ease:2.5,interval:0,reps:0,due:0,img:'',star:false},o)}
+function ansText(c){return c.type==='mc'?c.opts[c.correct]:c.a}
+
+var view='study',st=null,qz=null,filter='';
+var TABS=[['study','Study'],['learn','Learn'],['quiz','Quiz'],['test','Test'],['match','Match'],['stats','Progress'],['plan','Exam plan'],['guide','Study guide'],['tutor','AI tutor'],['cards','Cards'],['data','Decks & data']];
+
+function render(){
+  var d=$('#deck');
+  d.innerHTML=S.decks.map(function(x){return '<option'+(x===S.deck?' selected':'')+'>'+esc(x)+'</option>'}).join('');
+  $('#tabs').innerHTML=TABS.map(function(t){return '<button class="'+(view===t[0]?'on':'')+'" role="tab" aria-selected="'+(view===t[0])+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+  ({study:vStudy,learn:vLearn,quiz:vQuiz,test:vTest,stats:function(){vStats();tagBox()},plan:vPlan,match:vMatch,guide:vGuide,tutor:vTutor,cards:vCards,data:vData})[view]();paintSync();
+}
+function go(v){view=v;if(v==='study')st=null;if(v==='quiz')qz=null;if(v==='match')mt=null;render()}
+$('#deck').onchange=function(e){S.deck=e.target.value;save();st=null;qz=null;te=null;mt=null;chat=[];gen=[];render()};
+$('#adddeck').onclick=function(){var n=$('#nd').value.trim();if(!n)return;if(S.decks.indexOf(n)<0)S.decks.push(n);S.deck=n;$('#nd').value='';save();st=null;qz=null;te=null;mt=null;chat=[];gen=[];render()};
+
+/* ---------- Study (spaced repetition) ---------- */
+function buildStudy(all){var t=today();st={q:shuf(deckCards().filter(function(c){return all||c.due<=t}).map(function(c){return c.id})),show:false,total:0};st.total=st.q.length}
+function vStudy(){
+  var m=$('#main');if(!st)buildStudy();
+  if(!deckCards().length){m.innerHTML='<div class="box"><h2>No cards in '+esc(S.deck)+' yet</h2><p class="mute">Add cards in the Cards tab, or paste a Quizlet export in Import / export.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+  if(!st.q.length){m.innerHTML='<div class="box"><h2>Nothing due in '+esc(S.deck)+'</h2><p class="mute">Cards you rate will come back on a schedule. You can still review everything now.</p><button class="pri" onclick="buildStudy(true);render()">Review all cards</button></div>';return}
+  var c=byId(st.q[0]),h='<div class="prog"><i style="width:'+Math.round((st.total-st.q.length)/st.total*100)+'%"></i></div>';
+  h+='<div class="box"><div class="bar"><span class="mute" style="flex:1">'+st.q.length+' left</span>'+tools(c,st.show)+'</div><div class="face">'+media(c)+'<div>'+esc(c.q)+'</div>';
+  if(st.show){
+    h+='<div class="ans">'+esc(ansText(c))+'</div>';
+    if(c.type==='mc')h+='<div class="mute" style="margin-top:8px">Options: '+c.opts.map(esc).join(' / ')+'</div>';
+  }
+  h+='</div>';
+  if(!st.show)h+='<button class="pri" style="width:100%" onclick="reveal()">Show answer (space)</button>';
+  else h+='<div class="rate"><button onclick="rate(0)">Again<br><small class="mute">1</small></button><button onclick="rate(1)">Hard<br><small class="mute">2</small></button><button onclick="rate(2)">Good<br><small class="mute">3</small></button><button onclick="rate(3)">Easy<br><small class="mute">4</small></button></div>';
+  m.innerHTML=h+'</div>';
+}
+function reveal(){st.show=true;render()}
+function rate(g){
+  var c=byId(st.q[0]);if(!c)return;logAns(c,g>0,'study');
+  if(g===0){c.reps=0;c.interval=0;c.ease=Math.max(1.3,c.ease-.2);c.due=today()}
+  else{
+    if(g===1){c.interval=Math.max(1,Math.round(c.interval*1.2));c.ease=Math.max(1.3,c.ease-.15)}
+    else if(g===2){c.interval=c.reps===0?1:c.reps===1?3:Math.round(c.interval*c.ease)}
+    else{c.interval=c.reps===0?4:Math.round(Math.max(1,c.interval)*c.ease*1.3);c.ease+=.15}
+    c.reps++;c.due=today()+c.interval;
+  }
+  st.q.shift();if(g===0)st.q.push(c.id);
+  st.show=false;save();render();
+}
+document.addEventListener('keydown',function(e){
+  if(view!=='study'||!st||!st.q.length||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(!st.show&&(e.key===' '||e.key==='Enter')){e.preventDefault();reveal()}
+  else if(st.show&&'1234'.indexOf(e.key)>=0&&e.key){rate(+e.key-1)}
+});
+
+/* ---------- Quiz (multiple choice) ---------- */
+function buildQuiz(){
+  var cs=deckCards(),pool=[];
+  cs.forEach(function(c){if(c.type==='fc'&&c.a&&pool.indexOf(c.a)<0)pool.push(c.a)});
+  var items=[];
+  cs.forEach(function(c){
+    if(c.type==='mc'){items.push({c:c,opts:shuf(c.opts.map(function(t,i){return{t:t,ok:i===c.correct}}))})}
+    else{
+      var others=shuf(pool.filter(function(x){return x!==c.a})).slice(0,3);
+      if(others.length>=3)items.push({c:c,opts:shuf(others.map(function(t){return{t:t,ok:false}}).concat([{t:c.a,ok:true}]))});
+    }
+  });
+  qz={items:shuf(items),i:0,score:0,picked:null,missed:[]};
+}
+function vQuiz(){
+  var m=$('#main');
+  if(!qz){
+    buildQuiz();
+    if(!qz.items.length){qz=null;m.innerHTML='<div class="box"><h2>Not enough questions yet</h2><p class="mute">Add multiple choice cards, or at least 4 flashcards, and this deck can be quizzed.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+    m.innerHTML='<div class="box"><h2>Quiz: '+esc(S.deck)+'</h2><p class="mute">'+qz.items.length+' questions. Flashcards get wrong answers drawn from your other cards.</p><button class="pri" onclick="qz.started=true;render()">Start quiz</button></div>';return;
+  }
+  if(!qz.started){m.innerHTML='<div class="box"><h2>Quiz: '+esc(S.deck)+'</h2><p class="mute">'+qz.items.length+' questions. Flashcards get wrong answers drawn from your other cards.</p><button class="pri" onclick="qz.started=true;render()">Start quiz</button></div>';return}
+  if(qz.i>=qz.items.length){
+    var h='<div class="box"><h2>Score: '+qz.score+' / '+qz.items.length+'</h2>';
+    if(qz.missed.length){h+='<p class="mute">Missed:</p><div class="list">'+qz.missed.map(function(c){return '<div class="item"><div>'+esc(c.q)+'<small>'+esc(ansText(c))+'</small></div></div>'}).join('')+'</div>'}
+    m.innerHTML=h+'<p><button class="pri" onclick="go(\'quiz\')">Try again</button></p></div>';return;
+  }
+  var it=qz.items[qz.i],h='<div class="prog"><i style="width:'+Math.round(qz.i/qz.items.length*100)+'%"></i></div><div class="box"><div class="mute">Question '+(qz.i+1)+' of '+qz.items.length+'</div><h2 style="white-space:pre-wrap;margin:8px 0 12px">'+esc(it.c.q)+'</h2>'+media(it.c);
+  it.opts.forEach(function(o,i){
+    var cls='opt';if(qz.picked!==null){if(o.ok)cls+=' ok';else if(i===qz.picked)cls+=' bad'}
+    h+='<button class="'+cls+'" '+(qz.picked!==null?'disabled':'')+' onclick="pick('+i+')">'+(i+1)+'. '+esc(o.t)+'</button>';
+  });
+  if(qz.picked!==null)h+='<button class="pri" style="margin-top:8px" onclick="qz.i++;qz.picked=null;render()">'+(qz.i+1<qz.items.length?'Next question':'See score')+'</button>';
+  m.innerHTML=h+'</div>';
+}
+function pick(i){var it=qz.items[qz.i];qz.picked=i;logAns(it.c,it.opts[i].ok,'quiz');if(it.opts[i].ok)qz.score++;else qz.missed.push(it.c);render()}
+
+/* ---------- Cards (create / browse) ---------- */
+var ftype='fc';
+function vCards(){if(editId){vEdit();return}
+  var m=$('#main'),h='<div class="box"><div class="seg"><button class="'+(ftype==='fc'?'on':'')+'" onclick="ftype=\'fc\';render()">Flashcard</button><button class="'+(ftype==='mc'?'on':'')+'" onclick="ftype=\'mc\';render()">Multiple choice</button><button class="'+(ftype==='cl'?'on':'')+'" onclick="ftype=\'cl\';render()">Fill in the blank</button></div>';
+  h+='<label class="mute" for="fq">'+(ftype==='fc'?'Front (term or question)':ftype==='cl'?'Sentence (wrap hidden words in {{double braces}})':'Question')+'</label><textarea id="fq"></textarea>';
+  if(ftype==='fc')h+='<label class="mute" for="fa">Back (answer)</label><textarea id="fa"></textarea>';
+  else if(ftype==='mc'){h+='<p class="mute" style="margin:10px 0 2px">Options (select the correct one; leave extras blank)</p>';for(var i=0;i<5;i++)h+='<div class="row"><input type="radio" name="cor" value="'+i+'" '+(i===0?'checked':'')+' aria-label="Correct option '+(i+1)+'"><input type="text" class="op" placeholder="Option '+(i+1)+'"></div>'}
+  h+='<p><label class="mute">Image (optional) <input type="file" id="fimg" accept="image/*" onchange="loadImg(this)"></label></p>';
+  h+='<p><input type="text" id="ftags" placeholder="Tags, comma separated (e.g. memory, week 3)"></p>';
+  h+='<p><button class="pri" onclick="addCard()">Add card to '+esc(S.deck)+'</button> <span id="msg" class="mute"></span></p></div>';
+  var cs=deckCards().filter(function(c){return !filter||(c.q+' '+ansText(c)+' '+(c.tags||[]).join(' ')).toLowerCase().indexOf(filter.toLowerCase())>=0});
+  h+='<div class="box" style="margin-top:14px"><div class="bar"><strong>'+deckCards().length+' cards</strong><input type="text" id="flt" style="flex:1;min-width:120px" placeholder="Search this deck" value="'+esc(filter)+'"></div><div class="list">';
+  if(!cs.length)h+='<p class="mute">No cards match.</p>';
+  cs.forEach(function(c){h+='<div class="item"><div><span class="tag">'+(c.type==='mc'?'MC':c.cl?'Blank':'Card')+'</span>'+esc(c.q.slice(0,140))+'<small>'+esc(String(ansText(c)).slice(0,140))+((c.tags||[]).length?' &middot; #'+c.tags.map(esc).join(' #'):'')+'</small></div><span style="white-space:nowrap"><button onclick="editCard(\''+c.id+'\')">Edit</button> <button onclick="toggleStar(\''+c.id+'\')" aria-label="Star card">'+(c.star?'★':'☆')+'</button> <button onclick="delCard(\''+c.id+'\')" aria-label="Delete card">Delete</button></span></div>'});
+  m.innerHTML=h+'</div></div>';
+  $('#flt').oninput=function(e){filter=e.target.value;var p=e.target.selectionStart;vCards();var f=$('#flt');f.focus();f.setSelectionRange(p,p)};
+}
+function addCard(){
+  var q=$('#fq').value.trim(),msg=$('#msg');
+  if(!q){msg.textContent='Enter a question first.';return}
+  var isDup=S.cards.some(function(c){return c.deck===S.deck&&norm(c.q)===norm(q)});
+  if(ftype==='cl'){var cc=toCl(q);if(!cc){msg.textContent='Wrap at least one word in {{double braces}}.';return}cc.img=pimg;S.cards.push(cc);addTags();pimg='';save();st=null;vCards();$('#msg').textContent='Added.';return}
+  if(ftype==='fc'){
+    var a=$('#fa').value.trim();if(!a){msg.textContent='Enter the answer.';return}
+    S.cards.push(newCard({q:q,a:a,img:pimg}));
+  }else{
+    var ops=[].slice.call(document.querySelectorAll('.op')).map(function(x){return x.value.trim()}),cor=+document.querySelector('input[name=cor]:checked').value;
+    if(!ops[cor]){msg.textContent='The correct option is blank.';return}
+    var idx=-1,clean=[];ops.forEach(function(o,i){if(o){if(i===cor)idx=clean.length;clean.push(o)}});
+    if(clean.length<2){msg.textContent='Add at least 2 options.';return}
+    S.cards.push(newCard({type:'mc',q:q,opts:clean,correct:idx,img:pimg}));
+  }
+  addTags();pimg='';save();st=null;vCards();$('#msg').textContent=isDup?'Added. A card with the same question already exists in this deck.':'Added.';$('#fq').focus();
+}
+function delCard(id){S.cards=S.cards.filter(function(c){return c.id!==id});save();st=null;vCards()}
+
+/* ---------- Import / export ---------- */
+function vData(){
+  var m=$('#main');
+  m.innerHTML='<div class="box"><h2>Import into '+esc(S.deck)+'</h2><p class="mute">Paste a Quizlet export (term, tab, definition, one card per line), a CSV with two columns, or JSON from this app.</p><textarea id="imp" style="min-height:140px"></textarea><p><button class="pri" onclick="doImport()">Import</button> <span id="imsg" class="mute"></span></p></div>'+
+  '<div class="box" style="margin-top:14px"><h2>Export '+esc(S.deck)+'</h2><p class="mute">Copy this to back up your cards or move them to another device.</p><textarea id="exp" readonly style="min-height:120px">'+esc(JSON.stringify(deckCards().map(function(c){return{type:c.type,q:c.q,a:c.a,opts:c.opts,correct:c.correct}}),null,1))+'</textarea><p><button onclick="$(\'#exp\').select();try{document.execCommand(\'copy\');$(\'#emsg\').textContent=\'Copied.\'}catch(e){}">Copy</button> <span id="emsg" class="mute"></span></p></div>';
+}
+function doImport(){
+  var t=$('#imp').value.trim(),n=0,msg=$('#imsg');if(!t){msg.textContent='Paste something first.';return}
+  try{
+    if(t[0]==='['){JSON.parse(t).forEach(function(o){if(o&&o.q){S.cards.push(newCard({type:o.type==='mc'?'mc':'fc',q:String(o.q),a:String(o.a||''),opts:o.opts||[],correct:o.correct||0}));n++}})}
+    else t.split(/\r?\n/).forEach(function(l){
+      if(!l.trim())return;var p=l.indexOf('\t')>=0?l.split('\t'):l.indexOf(';')>=0?l.split(';'):[l.slice(0,l.indexOf(',')),l.slice(l.indexOf(',')+1)];
+      if(p.length>=2&&p[0].trim()&&p[1].trim()){S.cards.push(newCard({q:p[0].trim().replace(/^"|"$/g,''),a:p.slice(1).join(' ').trim().replace(/^"|"$/g,'')}));n++}
+    });
+  }catch(e){msg.textContent='Could not read that. Check the format.';return}
+  save();st=null;msg.textContent='Imported '+n+' cards.';
+}
+/* ---------- Test ---------- */
+var te=null,tset={n:10,mc:true,tf:true,wr:true};
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function okWritten(u,a){u=norm(u);a=norm(a);if(!u)return false;if(u===a)return true;var lo=Math.min(u.length,a.length),hi=Math.max(u.length,a.length);return lo>3&&lo/hi>.5&&(a.indexOf(u)>=0||u.indexOf(a)>=0)}
+function buildTest(){
+  var base=tset.all?S.cards:deckCards(),cs=shuf(base).slice(0,tset.n),kinds=['mc','tf','wr'].filter(function(k){return tset[k]}),pool=[];
+  base.forEach(function(c){var a=ansText(c);if(a&&pool.indexOf(a)<0)pool.push(a)});
+  te={done:false,score:0,items:cs.map(function(c,i){
+    var a=ansText(c),others=shuf(pool.filter(function(x){return x!==a})),k=kinds[i%kinds.length];
+    if(k==='mc'){
+      if(c.type==='mc')return{c:c,k:k,a:a,opts:shuf(c.opts.map(function(t,j){return{t:t,ok:j===c.correct}}))};
+      if(others.length>=3)return{c:c,k:k,a:a,opts:shuf(others.slice(0,3).map(function(t){return{t:t,ok:false}}).concat([{t:a,ok:true}]))};
+      k='tf';
+    }
+    if(k==='tf'&&others.length){var truth=Math.random()<.5;return{c:c,k:'tf',a:a,truth:truth,shown:truth?a:others[0]}}
+    return{c:c,k:'wr',a:a};
+  })};
+}
+function startTest(){
+  var n=Math.max(1,Math.min($('#tall').checked?S.cards.length:deckCards().length,parseInt($('#tn').value)||10));
+  tset={n:n,mc:$('#tmc').checked,tf:$('#ttf').checked,wr:$('#twr').checked,timed:$('#tti').checked,min:Math.max(1,parseInt($('#tmin').value)||20),all:$('#tall').checked};
+  if(!tset.mc&&!tset.tf&&!tset.wr)tset.mc=true;
+  buildTest();te.timed=tset.timed;te.start=Date.now();if(tset.timed)te.deadline=Date.now()+tset.min*60000;render();
+}
+async function gradeTest(){
+  if(!te||te.done)return;
+  te.items.forEach(function(it,i){
+    if(it.k==='wr'){it.u=$('#t'+i).value;it.ok=okWritten(it.u,it.a)}
+    else{var s=document.querySelector('input[name=t'+i+']:checked');
+      if(it.k==='mc'){it.u=s?+s.value:null;it.ok=s!==null&&it.opts[it.u].ok}
+      else{it.u=s?s.value:null;it.ok=s!==null&&((it.u==='1')===it.truth)}}
+  });
+  var miss=te.items.filter(function(x){return x.k==='wr'&&!x.ok&&norm(x.u||'')});
+  if(sp&&miss.length){try{var r=await sp.json('You are grading short answers on a psychology exam. For each item decide whether the student answer is essentially correct (same meaning as expected; minor wording or spelling differences are fine). Return ONLY a JSON array of booleans in order.\n'+JSON.stringify(miss.map(function(x){return{question:x.c.q,expected:x.a,student:x.u}})),{cache:false});if(Array.isArray(r))miss.forEach(function(x,i){if(r[i]===true)x.ok=true})}catch(e){}}
+  te.score=te.items.filter(function(x){return x.ok}).length;
+  var sec=Math.round((Date.now()-te.start)/1000);te.used=Math.floor(sec/60)+'m '+sec%60+'s';
+  if(te.timed){(S.exams=S.exams||[]).push({t:Date.now(),d:tset.all?'All decks':S.deck,s:te.score,n:te.items.length,u:sec})}
+  te.items.forEach(function(x){logAns(x.c,x.ok,te.timed?'exam':'test')});
+  te.done=true;render();window.scrollTo(0,0);
+}
+function vTest(){
+  var m=$('#main'),n=deckCards().length;
+  if(n<2){m.innerHTML='<div class="box"><h2>Add a few cards first</h2><p class="mute">Tests need at least 2 cards in this deck.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+  if(!te){m.innerHTML='<div class="box"><h2>Test or timed exam: '+esc(S.deck)+'</h2><p class="mute">Mixed questions, graded when you submit. Written answers accept close matches.</p><p>Questions (max '+n+') <input type="text" id="tn" value="'+Math.min(10,n)+'" style="width:70px"></p><p><label class="ck"><input type="checkbox" id="tmc" checked> Multiple choice</label><label class="ck"><input type="checkbox" id="ttf" checked> True / false</label><label class="ck"><input type="checkbox" id="twr" checked> Written</label></p><p><label class="ck"><input type="checkbox" id="tti"> Timed exam</label> <input type="text" id="tmin" value="20" style="width:60px"> minutes</p><p><label class="ck"><input type="checkbox" id="tall"> Questions from all decks</label></p><button class="pri" onclick="startTest()">Start test</button></div>';return}
+  var h='<div class="box">',d=te.done?' disabled':'';
+  if(te.deadline&&!te.done)h+='<div style="position:sticky;top:0;background:var(--card);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)"><strong id="tm"></strong></div>';
+  if(te.done)h+='<h2>Score: '+te.score+' / '+te.items.length+' ('+Math.round(te.score/te.items.length*100)+'%)</h2>'+(te.used?'<p class="mute">Time used: '+te.used+'</p>':'')+'<p><button class="pri" onclick="te=null;render()">New test</button></p>';
+  te.items.forEach(function(it,i){
+    h+='<div class="q'+(te.done?(it.ok?' ok':' bad'):'')+'"><div class="mute">Question '+(i+1)+'</div>';
+    if(it.k==='mc')h+='<strong style="white-space:pre-wrap">'+esc(it.c.q)+'</strong>'+it.opts.map(function(o,j){return '<label class="row"><input type="radio" name="t'+i+'" value="'+j+'"'+d+(it.u===j?' checked':'')+'> '+esc(o.t)+'</label>'}).join('');
+    else if(it.k==='tf')h+='<div>Is this the right answer to <strong>'+esc(it.c.q)+'</strong>?</div><div style="margin:6px 0"><em>'+esc(it.shown)+'</em></div><label class="ck"><input type="radio" name="t'+i+'" value="1"'+d+(it.u==='1'?' checked':'')+'> True</label><label class="ck"><input type="radio" name="t'+i+'" value="0"'+d+(it.u==='0'?' checked':'')+'> False</label>';
+    else h+='<strong style="white-space:pre-wrap">'+esc(it.c.q)+'</strong><div style="margin-top:6px"><input type="text" id="t'+i+'" placeholder="Your answer" value="'+esc(it.u||'')+'"'+d+'></div>';
+    if(te.done&&!it.ok)h+='<div class="mute" style="margin-top:6px">Correct answer: <strong>'+esc(it.a)+'</strong></div>';
+    h+='</div>';
+  });
+  if(!te.done)h+='<p><button class="pri" onclick="gradeTest()">Submit test</button></p>';
+  m.innerHTML=h+'</div>';
+}
+
+/* ---------- Match ---------- */
+var mt=null;
+function buildMatch(){
+  var cs=shuf(deckCards()).slice(0,6),t=[];
+  cs.forEach(function(c){t.push({id:c.id,s:'q',t:c.q});t.push({id:c.id,s:'a',t:String(ansText(c))})});
+  mt={tiles:shuf(t),sel:-1,gone:{},bad:[],start:Date.now(),wrong:0,end:0};
+}
+function tile(i){
+  if(mt.gone[i]||mt.bad.length)return;
+  if(mt.sel===-1)mt.sel=i;
+  else if(mt.sel===i)mt.sel=-1;
+  else{
+    var a=mt.tiles[mt.sel],b=mt.tiles[i];
+    if(a.id===b.id&&a.s!==b.s){mt.gone[mt.sel]=1;mt.gone[i]=1;mt.sel=-1;if(Object.keys(mt.gone).length===mt.tiles.length)mt.end=Date.now()}
+    else{mt.wrong++;mt.bad=[mt.sel,i];mt.sel=-1;setTimeout(function(){if(mt){mt.bad=[];if(view==='match')render()}},700)}
+  }
+  render();
+}
+function vMatch(){
+  var m=$('#main');
+  if(deckCards().length<3){m.innerHTML='<div class="box"><h2>Add a few cards first</h2><p class="mute">Match needs at least 3 cards in this deck.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+  if(!mt)buildMatch();
+  if(mt.end){m.innerHTML='<div class="box"><h2>Matched in '+(Math.round((mt.end-mt.start)/100)/10)+' seconds</h2><p class="mute">'+mt.wrong+' wrong '+(mt.wrong===1?'pair':'pairs')+'.</p><button class="pri" onclick="mt=null;render()">Play again</button></div>';return}
+  m.innerHTML='<p class="mute">Tap a term, then its matching definition.</p><div class="grid">'+mt.tiles.map(function(t,i){
+    var c='tile';if(mt.gone[i])c+=' gone';else if(mt.bad.indexOf(i)>=0)c+=' bad';else if(mt.sel===i)c+=' sel';
+    return '<button class="'+c+'" onclick="tile('+i+')">'+esc(t.t.slice(0,110))+'</button>'}).join('')+'</div>';
+}
+
+/* ---------- AI (Claude via the page runtime) ---------- */
+var sp=null,chat=[],busy=false,gen=[],gh=false;
+try{if(window.claude&&claude.use)claude.use('sample').then(function(s){sp=s;if(view==='tutor'||view==='guide')render()}).catch(function(){})}catch(e){}
+function aiErr(e){return e&&e.code==='not_granted'?'AI access was declined for this page.':e&&e.code==='rate_limited'?'Too many requests. Wait a moment and try again.':'Something went wrong. Try again.'}
+function cardsText(n){return deckCards().slice(0,n).map(function(c){return '- '+c.q+' => '+ansText(c)}).join('\n')}
+var NOAI='<p class="mute">AI features need the Claude runtime. Open this page from its claude.ai link to use them.</p>';
+
+/* ---------- Study guide ---------- */
+function vGuide(){
+  var m=$('#main'),cs=deckCards();
+  if(!cs.length){m.innerHTML='<div class="box"><h2>No cards in '+esc(S.deck)+' yet</h2><p class="mute">The guide is built from your cards.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+  var weak=cs.filter(function(c){return c.reps>0&&c.ease<2.5}).sort(function(a,b){return a.ease-b.ease}).slice(0,10);
+  var row=function(c){return '<div class="item"><div><strong style="white-space:pre-wrap">'+esc(c.q)+'</strong></div><div style="flex:1;text-align:right;'+(gh?'filter:blur(6px)" onclick="this.style.filter=\'none\'':'')+'">'+esc(ansText(c))+'</div></div>'};
+  var h='<div class="box"><div class="bar noprint"><h2 style="margin:0;flex:1">Study guide: '+esc(S.deck)+'</h2><label class="ck"><input type="checkbox" '+(gh?'checked':'')+' onchange="gh=this.checked;render()"> Hide answers</label><button onclick="window.print()">Print</button></div>';
+  var nw=cs.filter(function(c){return c.reps===0}).length,mat=cs.filter(function(c){return c.interval>=21}).length;
+  h+='<p class="mute">'+nw+' new, '+(cs.length-nw-mat)+' learning, '+mat+' mature, '+cs.filter(function(c){return c.star}).length+' starred</p>';
+  if(weak.length)h+='<h2 style="margin-top:12px">Review these first</h2><p class="mute">Cards you have rated hard most often.</p><div class="list">'+weak.map(row).join('')+'</div>';
+  h+='<h2 style="margin-top:18px">All terms ('+cs.length+')</h2><div class="list">'+cs.map(row).join('')+'</div>';
+  h+='<div class="noprint" style="margin-top:18px"><h2>Written summary</h2>'+(sp?'<button class="pri" onclick="aiGuide()">Write a summary with AI</button><div id="gsum" class="gsum"></div>':NOAI)+'</div>';
+  m.innerHTML=h+'</div>';
+}
+async function aiGuide(){
+  var el=$('#gsum');el.textContent='Thinking...';
+  try{await sp('You are a psychology tutor. Using these flashcards from the deck "'+S.deck+'", write a concise study guide: group related ideas under short headings, explain how the concepts connect, and end with 5 likely exam questions. Plain text only, no markdown symbols.\n\n'+cardsText(80),{cache:false,onText:function(r){el.textContent=r.text}})}catch(e){el.textContent=aiErr(e)}
+}
+
+/* ---------- AI tutor ---------- */
+function vTutor(){
+  var m=$('#main');
+  if(!sp){m.innerHTML='<div class="box"><h2>AI tutor</h2>'+NOAI+'</div>';return}
+  m.innerHTML='<div class="box"><h2>Ask the tutor</h2><p class="mute">It can see the cards in '+esc(S.deck)+'. It can make mistakes, so check anything important against your course material.</p><div id="msgs"></div>'+
+   '<div class="bar" style="margin-top:8px"><button onclick="send(\'Quiz me on this deck, one question at a time.\')">Quiz me</button><button onclick="send(\'Explain the hardest concepts in this deck in simple terms.\')">Explain the hard parts</button></div>'+
+   '<div class="bar"><input type="text" id="ci" style="flex:1" placeholder="Ask a question or answer the quiz"><button class="pri" onclick="send($(\'#ci\').value)">Send</button></div></div>'+
+   '<div class="box" style="margin-top:14px"><h2>Make cards with AI</h2><p class="mute">Paste lecture notes or name a topic, then review the cards before adding them.</p><textarea id="gsrc" placeholder="e.g. Piaget stages of cognitive development"></textarea><p class="mute" style="margin:6px 0">Or upload lecture notes (text, PDF or photos of slides): <input type="file" accept=".txt,.md,.csv,.pdf,image/*" multiple onchange="loadNotes(this)"></p><label class="ck"><input type="checkbox" id="gmc"> Multiple choice with plausible wrong answers</label><div class="bar" style="margin-top:8px">Cards <input type="text" id="gn" value="10" style="width:60px"><button class="pri" onclick="genCards()">Generate</button><span id="gmsg" class="mute"></span></div><div id="gout"></div></div>';
+  $('#ci').onkeydown=function(e){if(e.key==='Enter')send(e.target.value)};
+  drawChat();drawGen();
+}
+function drawChat(){
+  var el=$('#msgs');if(!el)return;
+  el.innerHTML=chat.map(function(x){return '<div class="bub '+(x.role==='user'?'u':'a')+'">'+esc(x.content||'Thinking...')+'</div>'}).join('');
+  el.scrollTop=el.scrollHeight;
+}
+async function send(txt){
+  txt=(txt||'').trim();if(busy||!txt||!sp)return;busy=true;
+  var ci=$('#ci');if(ci)ci.value='';
+  chat.push({role:'user',content:txt});chat.push({role:'assistant',content:''});drawChat();
+  var msgs=chat.slice(0,-1).slice(-11).map(function(x){return{role:x.role,content:x.content}});
+  msgs[0].content='You are a friendly psychology tutor helping a student prepare for an exam. Be accurate and concise, and say so when you are unsure. The student is studying the deck "'+S.deck+'", which contains:\n'+cardsText(60)+'\nWhen quizzing, ask one question at a time and wait for the answer.\n\nConversation so far begins:\n'+msgs[0].content;
+  try{await sp(msgs,{cache:false,onText:function(r){chat[chat.length-1].content=r.text;drawChat()}})}
+  catch(e){chat[chat.length-1].content=aiErr(e);drawChat()}
+  busy=false;
+}
+async function genCards(){
+  var t=$('#gsrc').value.trim(),n=Math.max(1,Math.min(30,parseInt($('#gn').value)||10)),g=$('#gmsg');
+  if(!t){g.textContent='Enter a topic or notes first.';return}
+  g.textContent='Generating...';
+  try{
+    var r=await sp.json('Create '+n+' accurate flashcards for a psychology exam from the topic or notes below. Return ONLY a JSON array of objects with "q" (term or question) and "a" (concise answer).\n\n'+t,{cache:false});
+    gen=(Array.isArray(r)?r:[]).filter(function(x){return x&&x.q&&x.a});
+    g.textContent=gen.length?'Review the cards, then add them.':'No cards came back. Try again.';drawGen();
+  }catch(e){g.textContent=aiErr(e)}
+}
+function drawGen(){
+  var el=$('#gout');if(!el||!gen.length){if(el)el.innerHTML='';return}
+  el.innerHTML='<div class="list">'+gen.map(function(c,i){return '<div class="item"><div>'+esc(c.q)+'<small>'+esc(c.a)+'</small></div><button onclick="gen.splice('+i+',1);drawGen()">Remove</button></div>'}).join('')+'</div><p><button class="pri" onclick="addGen()">Add '+gen.length+' cards to '+esc(S.deck)+'</button></p>';
+}
+function addGen(){gen.forEach(function(c){S.cards.push(newCard({q:String(c.q),a:String(c.a)}))});var n=gen.length;gen=[];save();st=null;render();$('#gmsg').textContent='Added '+n+' cards.'}
+
+/* ---------- Card extras: images, stars, audio ---------- */
+var pimg='';
+function loadImg(inp){var f=inp.files[0];if(!f){pimg='';return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);pimg=c.toDataURL('image/jpeg',.75)};im.src=r.result};r.readAsDataURL(f)}
+function media(c){return c.img?'<img src="'+c.img+'" alt="" style="max-width:100%;max-height:200px;border-radius:8px;margin-bottom:10px">':''}
+function tools(c,showA){return '<button onclick="toggleStar(\''+c.id+'\')" aria-label="Star card">'+(c.star?'★':'☆')+'</button> <button onclick="speak(\''+c.id+'\',0)" aria-label="Read question aloud">🔊</button>'+(showA?' <button onclick="speak(\''+c.id+'\',1)" aria-label="Read answer aloud">🔊 Answer</button>':'')}
+function toggleStar(id){var c=byId(id);c.star=!c.star;save();render()}
+function speak(id,a){var c=byId(id),t=a?String(ansText(c)):c.q;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+$('#starOnly').checked=!!S.star;
+$('#starOnly').onchange=function(e){S.star=e.target.checked;save();st=null;qz=null;te=null;mt=null;render()};
+
+/* ---------- Learn (adaptive) ---------- */
+var lr=null;
+function buildLearn(){lr={key:S.deck+'|'+S.star,lv:{},round:[],step:null,fb:null};deckCards().forEach(function(c){lr.lv[c.id]=0})}
+function qStep(){
+  var open=deckCards().filter(function(c){return lr.lv[c.id]<3});
+  lr.fb=null;
+  if(!open.length){lr.step=null;return}
+  lr.round=lr.round.filter(function(id){return lr.lv[id]<3});
+  if(!lr.round.length)lr.round=shuf(open).slice(0,5).map(function(c){return c.id});
+  var c=byId(lr.round[0]),a=String(ansText(c)),k=lr.lv[c.id]===0?'mc':'wr',opts=null;
+  if(k==='mc'){
+    if(c.type==='mc')opts=shuf(c.opts.map(function(t,j){return{t:t,ok:j===c.correct}}));
+    else{var o=[];deckCards().forEach(function(x){var t=String(ansText(x));if(t!==a&&o.indexOf(t)<0)o.push(t)});o=shuf(o).slice(0,3);if(o.length>=3)opts=shuf(o.map(function(t){return{t:t,ok:false}}).concat([{t:a,ok:true}]));else k='wr'}
+  }
+  lr.step={c:c,k:k,opts:opts,a:a};
+}
+function learnAnswer(v){var s=lr.step;if(lr.fb)return;var ok=s.k==='mc'?s.opts[v].ok:okWritten(v,s.a),p=lr.lv[s.c.id];lr.lv[s.c.id]=ok?p+1:0;lr.fb={ok:ok,v:v,prev:p};logAns(s.c,ok,'learn');render()}
+function learnOverride(){var s=lr.step;lr.lv[s.c.id]=lr.fb.prev+1;lr.fb.ok=true;render()}
+function learnNext(){var id=lr.step.c.id;lr.round.shift();if(lr.lv[id]<3)lr.round.push(id);qStep();render()}
+document.addEventListener('keydown',function(e){if(view==='learn'&&lr&&lr.fb&&e.key==='Enter'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))learnNext()});
+function vLearn(){
+  var m=$('#main'),cs=deckCards();
+  if(cs.length<2){m.innerHTML='<div class="box"><h2>Add a few cards first</h2><p class="mute">Learn needs at least 2 cards'+(S.star?' (starred only is on)':' in this deck')+'.</p><button class="pri" onclick="go(\'cards\')">Add cards</button></div>';return}
+  if(!lr||lr.key!==S.deck+'|'+S.star){buildLearn();qStep()}
+  var sum=0;cs.forEach(function(c){sum+=Math.min(3,lr.lv[c.id]||0)});
+  var bar='<div class="prog"><i style="width:'+Math.round(sum/(3*cs.length)*100)+'%"></i></div>',s=lr.step,f=lr.fb;
+  if(!s){m.innerHTML=bar+'<div class="box"><h2>All '+cs.length+' cards mastered</h2><p class="mute">Come back later and use Study to keep them fresh.</p><button class="pri" onclick="lr=null;render()">Learn again</button></div>';return}
+  var h=bar+'<div class="box"><div class="bar"><span class="mute" style="flex:1">'+(s.k==='mc'?'Choose the answer':'Type the answer')+'</span>'+tools(s.c,!!f)+'</div><div class="face" style="min-height:0">'+media(s.c)+'<div>'+esc(s.c.q)+'</div></div>';
+  if(s.k==='mc')h+=s.opts.map(function(o,i){var c='opt';if(f){if(o.ok)c+=' ok';else if(i===f.v)c+=' bad'}return '<button class="'+c+'"'+(f?' disabled':'')+' onclick="learnAnswer('+i+')">'+(i+1)+'. '+esc(o.t)+'</button>'}).join('');
+  else if(!f)h+='<input type="text" id="lw" placeholder="Your answer" autocomplete="off" style="margin-top:12px"><p><button class="pri" onclick="learnAnswer($(\'#lw\').value)">Check</button> <button onclick="learnAnswer(\'\')">I do not know</button></p>';
+  else h+='<p class="opt '+(f.ok?'ok':'bad')+'" style="margin-top:12px">Your answer: '+esc(f.v||'(blank)')+'</p>';
+  if(f)h+='<p>'+(f.ok?'Correct.':'Not quite. Correct answer: <strong>'+esc(s.a)+'</strong>')+'</p><button class="pri" onclick="learnNext()">Continue</button>'+(!f.ok&&s.k==='wr'&&f.v?' <button onclick="learnOverride()">I was right</button>':'');
+  m.innerHTML=h+'</div>';
+  var lw=$('#lw');if(lw){lw.focus();lw.onkeydown=function(e){if(e.key==='Enter')learnAnswer(lw.value)}}
+}
+
+/* ---------- Timer for timed exams ---------- */
+setInterval(function(){
+  if(view!=='test'||!te||te.done||!te.deadline)return;
+  var r=Math.max(0,Math.round((te.deadline-Date.now())/1000)),el=$('#tm');
+  if(el)el.textContent=Math.floor(r/60)+':'+('0'+r%60).slice(-2)+' left';
+  if(r<=0)gradeTest();
+},1000);
+
+/* ---------- Edit cards ---------- */
+var editId=null,pchg=false;
+function editCard(id){editId=id;pimg='';pchg=false;render();window.scrollTo(0,0)}
+function vEdit(){
+  var c=byId(editId),m=$('#main');
+  var h='<div class="box"><h2>Edit card</h2><label class="mute" for="eq">'+(c.type==='mc'?'Question':'Front')+'</label><textarea id="eq">'+esc(c.cl||c.q)+'</textarea>';
+  if(c.cl)h+='<p class="mute">Wrap hidden words in {{double braces}}.</p>';else if(c.type==='fc')h+='<label class="mute" for="ea">Back</label><textarea id="ea">'+esc(c.a)+'</textarea>';
+  else{h+='<p class="mute" style="margin:10px 0 2px">Options (select the correct one; clear a box to remove it)</p>';for(var i=0;i<5;i++)h+='<div class="row"><input type="radio" name="ecor" value="'+i+'"'+(i===c.correct?' checked':'')+' aria-label="Correct option '+(i+1)+'"><input type="text" class="eop" value="'+esc(c.opts[i]||'')+'"></div>'}
+  h+='<p><input type="text" id="etags" placeholder="Tags, comma separated" value="'+esc((c.tags||[]).join(', '))+'"></p>';h+='<p class="mute">Image: '+(c.img?'<img src="'+c.img+'" alt="" style="max-height:60px;vertical-align:middle"> <label class="ck"><input type="checkbox" id="rmimg"> Remove</label>':'none')+' <input type="file" accept="image/*" onchange="pchg=true;loadImg(this)"></p>';
+  h+='<p><button class="pri" onclick="saveEdit()">Save changes</button> <button onclick="editId=null;render()">Cancel</button> <span id="emsg2" class="mute"></span></p></div>';
+  m.innerHTML=h;
+}
+function saveEdit(){
+  var c=byId(editId),q=$('#eq').value.trim(),msg=$('#emsg2');
+  if(!q){msg.textContent='The question cannot be empty.';return}
+  if(c.cl){var as=[];q.replace(/\{\{(.+?)\}\}/g,function(x,y){as.push(y.trim())});if(!as.length){msg.textContent='Keep at least one {{blank}}.';return}c.cl=q;c.a=as.join('; ');q=q.replace(/\{\{(.+?)\}\}/g,'_____')}
+  else if(c.type==='fc'){var a=$('#ea').value.trim();if(!a){msg.textContent='The answer cannot be empty.';return}c.a=a}
+  else{
+    var ops=[].slice.call(document.querySelectorAll('.eop')).map(function(x){return x.value.trim()}),cor=+document.querySelector('input[name=ecor]:checked').value;
+    if(!ops[cor]){msg.textContent='The correct option is blank.';return}
+    var idx=-1,clean=[];ops.forEach(function(o,i){if(o){if(i===cor)idx=clean.length;clean.push(o)}});
+    if(clean.length<2){msg.textContent='Keep at least 2 options.';return}
+    c.opts=clean;c.correct=idx;
+  }
+  c.tags=$('#etags').value.split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean);c.q=q;if($('#rmimg')&&$('#rmimg').checked)c.img='';if(pchg&&pimg)c.img=pimg;pimg='';
+  editId=null;save();st=null;render();
+}
+
+/* ---------- Progress analytics ---------- */
+var sr='day',stp='';
+function logAns(c,ok,m){if(!S.log)S.log=[];S.log.push({t:Date.now(),d:c.deck,i:c.id,o:ok?1:0,m:m});if(S.log.length>20000)S.log.splice(0,S.log.length-20000);c.n=(c.n||0)+1;if(!ok)c.w=(c.w||0)+1;save()}
+function dk(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function bk(d,r){var y=d.getFullYear(),m=d.getMonth(),n=d.getDate();if(r==='year')return''+y;if(r==='month')return y+'-'+m;if(r==='week')return dk(new Date(y,m,n-(d.getDay()+6)%7));return dk(d)}
+function buckets(r){
+  var n={day:14,week:12,month:12,year:5}[r],now=new Date(),out=[];
+  for(var i=n-1;i>=0;i--){
+    var d=r==='day'?new Date(now.getFullYear(),now.getMonth(),now.getDate()-i):r==='week'?new Date(now.getFullYear(),now.getMonth(),now.getDate()-7*i):r==='month'?new Date(now.getFullYear(),now.getMonth()-i,1):new Date(now.getFullYear()-i,0,1),l;
+    if(r==='week'){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);l=x.getDate()+'/'+(x.getMonth()+1)}
+    else if(r==='day')l=d.getDate()+'/'+(d.getMonth()+1);
+    else if(r==='month')l=d.toLocaleString('en-GB',{month:'short'});
+    else l=''+d.getFullYear();
+    out.push({k:bk(d,r),l:l,n:0,c:0});
+  }
+  return out;
+}
+function logsFor(topic,since){return (S.log||[]).filter(function(x){return(!topic||x.d===topic)&&x.t>=since})}
+function series(r,topic){var bs=buckets(r),ix={};bs.forEach(function(b,i){ix[b.k]=i});logsFor(topic,0).forEach(function(x){var i=ix[bk(new Date(x.t),r)];if(i!==undefined){bs[i].n++;bs[i].c+=x.o}});return bs}
+function pct(a,b){return b?Math.round(a/b*100):null}
+function weakCards(topic){
+  var mp={};
+  logsFor(topic,Date.now()-30*864e5).forEach(function(x){var e=mp[x.i]||(mp[x.i]={n:0,c:0});e.n++;e.c+=x.o});
+  return Object.keys(mp).map(function(id){var c=byId(id);return c&&mp[id].n>=2?{c:c,n:mp[id].n,acc:mp[id].c/mp[id].n}:null}).filter(function(x){return x&&x.acc<.8}).sort(function(a,b){return a.acc-b.acc||b.n-a.n}).slice(0,10);
+}
+function topicRows(){
+  var since=Date.now()-30*864e5;
+  return S.decks.map(function(dn){
+    var l=logsFor(dn,since),cs=S.cards.filter(function(c){return c.deck===dn});
+    return{d:dn,n:l.length,a:l.length?l.reduce(function(s,x){return s+x.o},0)/l.length:null,cards:cs.length,due:cs.filter(function(c){return c.due<=today()}).length};
+  }).sort(function(a,b){return(a.a===null)-(b.a===null)||a.a-b.a});
+}
+function vStats(){
+  var m=$('#main');
+  if(!(S.log||[]).length){m.innerHTML='<div class="box"><h2>No progress data yet</h2><p class="mute">Answer cards in Study, Learn, Quiz or Test and your history builds up here, from now on.</p></div>';return}
+  var bs=series(sr,stp),mx=Math.max.apply(null,bs.map(function(b){return b.n}).concat([1])),W=640,H=190,bw=W/bs.length;
+  var svg='<svg viewBox="0 0 '+W+' '+(H+26)+'" style="width:100%;height:auto" role="img" aria-label="Answers per period with accuracy">';
+  bs.forEach(function(b,i){
+    var h=Math.round(b.n/mx*(H-24)),x=i*bw+4,cx=x+(bw-8)/2;
+    svg+='<rect class="bs" x="'+x+'" y="'+(H-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="3"/>';
+    if(b.n)svg+='<text class="tx" x="'+cx+'" y="'+(H-h-4)+'" text-anchor="middle">'+pct(b.c,b.n)+'%</text>';
+    svg+='<text class="tx" x="'+cx+'" y="'+(H+16)+'" text-anchor="middle">'+esc(b.l)+'</text>';
+  });
+  svg+='</svg>';
+  var all=logsFor(stp,0),w7=logsFor(stp,Date.now()-7*864e5),days={},streak=0,d=new Date();
+  all.forEach(function(x){days[dk(new Date(x.t))]=1});
+  if(!days[dk(d)])d.setDate(d.getDate()-1);
+  while(days[dk(d)]){streak++;d.setDate(d.getDate()-1)}
+  var a7=pct(w7.reduce(function(s,x){return s+x.o},0),w7.length);
+  var h='<div class="box"><div class="bar"><div class="seg" style="margin:0">'+[['day','Days'],['week','Weeks'],['month','Months'],['year','Years']].map(function(r){return '<button class="'+(sr===r[0]?'on':'')+'" onclick="sr=\''+r[0]+'\';render()">'+r[1]+'</button>'}).join('')+'</div>'+
+    '<select id="stp" onchange="stp=this.value;render()" aria-label="Topic"><option value="">All topics</option>'+S.decks.map(function(x){return '<option'+(x===stp?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div>'+svg+
+    '<p class="mute">Bars show answers given; the percentage above each is accuracy.</p>'+
+    '<div class="stats"><div class="stat"><b>'+all.length+'</b>answers in total</div><div class="stat"><b>'+(a7===null?'-':a7+'%')+'</b>accuracy, last 7 days</div><div class="stat"><b>'+streak+'</b>day streak</div><div class="stat"><b>'+Object.keys(days).length+'</b>days studied</div></div></div>';
+  h+='<div class="box" style="margin-top:14px"><h2>Topics, last 30 days</h2><div class="list">'+topicRows().map(function(r){
+    return '<div class="item"><div style="flex:1"><strong>'+esc(r.d)+'</strong><small>'+r.cards+' cards, '+r.due+' due, '+r.n+' answers</small></div><div style="width:45%">'+(r.a===null?'<span class="mute">No data</span>':'<div class="prog" style="margin:4px 0"><i style="width:'+Math.round(r.a*100)+'%;background:'+(r.a<.6?'var(--bad)':r.a<.8?'var(--acc)':'var(--ok)')+'"></i></div><small>'+Math.round(r.a*100)+'% correct</small>')+'</div></div>'}).join('')+'</div></div>';
+  var wk=weakCards(stp);
+  h+='<div class="box" style="margin-top:14px"><h2>Weak spots</h2><p class="mute">Cards you got right less than 80% of the time in the last 30 days (at least 2 attempts).</p>';
+  if(!wk.length)h+='<p>No weak spots found yet. Keep answering cards.</p>';
+  else h+='<div class="list">'+wk.map(function(x){return '<div class="item"><div><span class="tag">'+esc(x.c.deck)+'</span>'+esc(x.c.q.slice(0,120))+'<small>'+esc(String(ansText(x.c)).slice(0,120))+'</small></div><div style="white-space:nowrap">'+Math.round(x.acc*100)+'% of '+x.n+'</div></div>'}).join('')+'</div><p><button class="pri" onclick="drillWeak()">Drill these in Learn</button></p>';
+  h+='</div>';
+  var ex=(S.exams||[]).slice(-5).reverse();
+  if(ex.length)h+='<div class="box" style="margin-top:14px"><h2>Timed exams</h2><div class="list">'+ex.map(function(e){return '<div class="item"><div>'+esc(e.d)+'<small>'+new Date(e.t).toLocaleDateString('en-GB')+', '+Math.floor(e.u/60)+'m '+e.u%60+'s</small></div><strong>'+e.s+' / '+e.n+' ('+pct(e.s,e.n)+'%)</strong></div>'}).join('')+'</div></div>';
+  h+='<div class="box" style="margin-top:14px"><h2>Coaching</h2>'+(sp?'<p class="mute">Claude reads your numbers and suggests where to focus.</p><button class="pri" onclick="aiStats()">Analyse my weak spots</button><div id="aisum" class="gsum"></div>':NOAI)+'</div>';
+  m.innerHTML=h;
+}
+function drillWeak(){
+  var wk=weakCards(stp),cnt={},best='',mxn=0;
+  wk.forEach(function(x){x.c.star=true;cnt[x.c.deck]=(cnt[x.c.deck]||0)+1;if(cnt[x.c.deck]>mxn){mxn=cnt[x.c.deck];best=x.c.deck}});
+  if(!best)return;
+  S.deck=best;S.star=true;$('#starOnly').checked=true;save();lr=null;st=null;go('learn');
+}
+async function aiStats(){
+  var el=$('#aisum');el.textContent='Thinking...';
+  var data={topics:topicRows().map(function(r){return{topic:r.d,answers:r.n,accuracyPct:r.a===null?null:Math.round(r.a*100),cards:r.cards,dueNow:r.due}}),
+    weakCards:weakCards('').map(function(x){return{topic:x.c.deck,question:x.c.q,answer:String(ansText(x.c)),accuracyPct:Math.round(x.acc*100),attempts:x.n}}),
+    weeklyTrend:series('week','').map(function(b){return{weekStarting:b.l,answers:b.n,accuracyPct:pct(b.c,b.n)}}),
+    timedExams:(S.exams||[]).slice(-5).map(function(e){return{topic:e.d,scorePct:pct(e.s,e.n),minutes:Math.round(e.u/60)}})};
+  try{await sp('You are a study coach for a psychology student. Using only this study data, write: (1) the 3 most important weak areas and the confusions that likely sit behind them, (2) whether the trend is improving, and (3) a 7-day plan with minutes per day. Be specific and brief. Plain text, no markdown symbols. If the data is thin, say so.\n\n'+JSON.stringify(data),{cache:false,onText:function(r){el.textContent=r.text}})}catch(e){el.textContent=aiErr(e)}
+}
+
+/* ---------- Sync across devices (private per-account database) ---------- */
+var db=null,col=null,syncState='local',syncT=null,pushing=false,again=false,remoteImgs={};
+function paintSync(){var el=$('#sync');if(el)el.textContent={local:'Saved on this device only',busy:'Syncing...',ok:'Synced to your account',err:'Sync failed; saved on this device'}[syncState]}
+(async function(){
+  try{
+    if(!(window.claude&&claude.use))return;
+    var u=await claude.use('user'),d=await claude.use('db');if(!u||!d)return;
+    var id=await u.id();if(!id)return;
+    db=d;col=db.collection('data/users/'+id);syncState='busy';paintSync();await pull();
+  }catch(e){syncState=db?'err':'local'}
+  paintSync();
+})();
+async function push(){
+  if(!db)return;if(pushing){again=true;return}
+  pushing=true;syncState='busy';paintSync();
+  try{
+    var imgs={},stamp=S.mt,str=JSON.stringify(S,function(k,v){if(k==='img'&&v&&v[0]!=='@'){var key=this.id+'_'+v.length;imgs[key]=v;return '@'+v.length}return v});
+    var n=Math.max(1,Math.ceil(str.length/70000));
+    for(var i=0;i<n;i++)await col.doc('s'+i).set({p:str.slice(i*70000,(i+1)*70000)});
+    for(var k in imgs){if(!remoteImgs[k]){await col.doc('i_'+k).set({d:imgs[k]});remoteImgs[k]=1}}
+    await col.doc('meta').set({n:n,t:stamp});
+    syncState='ok';
+  }catch(e){syncState='err'}
+  pushing=false;paintSync();
+  if(again){again=false;push()}
+}
+async function pull(){
+  var ms=await col.doc('meta').get();
+  if(!ms.exists){await push();return}
+  var md=ms.data(),rt=md.t||0;
+  if(rt>(S.mt||0)){
+    var str='';for(var i=0;i<md.n;i++){var s=await col.doc('s'+i).get();str+=s.exists?s.data().p:''}
+    var rs=JSON.parse(str);
+    for(var j=0;j<rs.cards.length;j++){var c=rs.cards[j];if(c.img&&c.img[0]==='@'){var key=c.id+'_'+c.img.slice(1),dd=await col.doc('i_'+key).get();c.img=dd.exists?dd.data().d:'';remoteImgs[key]=1}}
+    S=rs;if(!S.decks||!S.decks.length)S.decks=['General'];if(!S.deck||S.decks.indexOf(S.deck)<0)S.deck=S.decks[0];
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    st=null;qz=null;lr=null;te=null;mt=null;$('#starOnly').checked=!!S.star;syncState='ok';render();
+  }else if(rt<(S.mt||0)){await push()}
+  else syncState='ok';
+}
+
+/* ---------- Deck management, backup, import ---------- */
+var delPend='',lastDel=null;
+function renDeck(i){
+  var old=S.decks[i],nn=$('#rn'+i).value.trim();if(!nn||nn===old)return;
+  if(S.decks.indexOf(nn)>=0){$('#dmsg').textContent='A deck with that name already exists.';return}
+  S.decks[i]=nn;S.cards.forEach(function(c){if(c.deck===old)c.deck=nn});
+  (S.log||[]).forEach(function(x){if(x.d===old)x.d=nn});(S.exams||[]).forEach(function(x){if(x.d===old)x.d=nn});
+  if(S.deck===old)S.deck=nn;save();render();
+}
+function delDeck(i){
+  var d=S.decks[i];
+  if(S.decks.length<2){$('#dmsg').textContent='You need at least one deck.';return}
+  if(delPend!==d){delPend=d;render();return}
+  S.cards=S.cards.filter(function(c){return c.deck!==d});S.log=(S.log||[]).filter(function(x){return x.d!==d});
+  S.decks.splice(i,1);if(S.deck===d)S.deck=S.decks[0];delPend='';save();st=null;qz=null;lr=null;te=null;mt=null;render();
+}
+function readInto(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('#imp').value=r.result};r.readAsText(f)}
+async function backup(){
+  var b=$('#bmsg');
+  try{var dl=await claude.use('downloads');if(!dl){b.textContent='Downloads are not available here. Copy the export text below instead.';return}await dl.save({filename:'psych-study-backup.json',data:JSON.stringify(S)});b.textContent='Backup saved.'}
+  catch(e){b.textContent=e&&e.code==='declined'?'Backup cancelled.':'Could not save the backup.'}
+}
+function restore(inp){
+  var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(r.result),have={},k=0,seen={};if(!o||!Array.isArray(o.cards))throw 0;
+      S.cards.forEach(function(c){have[c.id]=1});
+      (o.decks||[]).forEach(function(d){if(S.decks.indexOf(d)<0)S.decks.push(d)});
+      o.cards.forEach(function(c){if(!have[c.id]){S.cards.push(c);k++}});
+      (S.log||[]).forEach(function(x){seen[x.t+x.i]=1});
+      S.log=(S.log||[]).concat((o.log||[]).filter(function(x){return!seen[x.t+x.i]}));S.exams=(S.exams||[]).concat(o.exams||[]);
+      save();st=null;render();$('#bmsg').textContent='Restored '+k+' new cards.';
+    }catch(e){$('#bmsg').textContent='That file is not a Psych Study backup.'}
+  };
+  r.readAsText(f);
+}
+function vData(){
+  var m=$('#main'),h='<div class="box"><h2>Decks</h2><p class="mute" id="dmsg">Renaming keeps a deck\'s cards and history. Deleting removes its cards and history.</p><div class="list">';
+  S.decks.forEach(function(d,i){
+    var n=S.cards.filter(function(c){return c.deck===d}).length;
+    h+='<div class="item"><div style="flex:1"><input type="text" id="rn'+i+'" value="'+esc(d)+'" aria-label="Deck name"><small>'+n+' cards</small></div><span style="white-space:nowrap"><button onclick="renDeck('+i+')">Rename</button> <button onclick="delDeck('+i+')">'+(delPend===d?'Click again to delete':'Delete')+'</button></span></div>';
+  });
+  h+='</div></div>';
+  h+='<div class="box" style="margin-top:14px"><h2>Import into '+esc(S.deck)+'</h2><p class="mute">Paste or choose a Quizlet export, an Anki text export (Notes in Plain Text, cloze cards included), a two-column CSV, or JSON from this app. Anki .apkg files cannot be read; export from Anki as plain text instead.</p><input type="file" accept=".txt,.csv,.tsv,.json" onchange="readInto(this)" aria-label="Choose a file to import"><textarea id="imp" style="min-height:120px;margin-top:8px"></textarea><p><button class="pri" onclick="doImport()">Import</button> <span id="imsg" class="mute"></span></p></div>';
+  h+='<div class="box" style="margin-top:14px"><h2>Backup</h2><p class="mute">Saves everything, including images and progress. Restoring adds cards you do not already have.</p><button onclick="backup()">Download backup</button> <label class="mute">Restore <input type="file" accept=".json" onchange="restore(this)"></label> <span id="bmsg" class="mute"></span></div>';
+  h+='<div class="box" style="margin-top:14px"><h2>Export '+esc(S.deck)+'</h2><textarea id="exp" readonly style="min-height:100px">'+esc(JSON.stringify(deckCards().map(function(c){return{type:c.type,q:c.q,a:c.a,opts:c.opts,correct:c.correct}}),null,1))+'</textarea></div>';
+  m.innerHTML=h;
+}
+function toCl(text){var as=[];text.replace(/\{\{(.+?)\}\}/g,function(x,y){as.push(y.trim())});return as.length?newCard({q:text.replace(/\{\{(.+?)\}\}/g,'_____'),a:as.join('; '),cl:text}):null}
+function addTags(){var t=$('#ftags'),tg=t?t.value.split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean):[];if(tg.length)S.cards[S.cards.length-1].tags=tg}
+function doImport(){
+  var t=$('#imp').value.trim(),n=0,msg=$('#imsg');if(!t){msg.textContent='Paste something first.';return}
+  function cln(s){return s.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/^"|"$/g,'').trim()}
+  try{
+    if(t[0]==='['){JSON.parse(t).forEach(function(o){if(o&&o.q){S.cards.push(newCard({type:o.type==='mc'?'mc':'fc',q:String(o.q),a:String(o.a||''),opts:o.opts||[],correct:o.correct||0}));n++}})}
+    else t.split(/\r?\n/).forEach(function(l){
+      if(!l.trim()||l[0]==='#')return;
+      var p=l.indexOf('\t')>=0?l.split('\t'):l.indexOf(';')>=0?l.split(';'):l.indexOf(',')>=0?[l.slice(0,l.indexOf(',')),l.slice(l.indexOf(',')+1)]:[l];
+      p=p.map(cln);
+      var cl=/\{\{c\d+::/.test(p[0])?toCl(p[0].replace(/\{\{c\d+::(.*?)(::.*?)?\}\}/g,'{{$1}}')):null;
+      if(cl){S.cards.push(cl);n++}
+      else if(p.length>=2&&p[0]&&p[1]){S.cards.push(newCard({q:p[0],a:p[1]}));n++}
+    });
+  }catch(e){msg.textContent='Could not read that. Check the format.';return}
+  save();st=null;msg.textContent='Imported '+n+' cards.';
+}
+function delCard(id){
+  var i=S.cards.findIndex(function(c){return c.id===id});if(i<0)return;
+  lastDel={c:S.cards[i],i:i};S.cards.splice(i,1);save();st=null;vCards();
+  $('#main').insertAdjacentHTML('afterbegin','<div class="box" style="margin-bottom:14px"><span>Card deleted.</span> <button onclick="undoDel()">Undo</button></div>');
+}
+function undoDel(){if(!lastDel)return;S.cards.splice(Math.min(lastDel.i,S.cards.length),0,lastDel.c);lastDel=null;save();st=null;render()}
+
+/* ---------- Accuracy fix for the I-was-right override ---------- */
+function learnOverride(){
+  var s=lr.step,l=S.log||[];lr.lv[s.c.id]=lr.fb.prev+1;lr.fb.ok=true;
+  for(var i=l.length-1;i>=0;i--){if(l[i].i===s.c.id){l[i].o=1;break}}
+  if(s.c.w)s.c.w--;save();render();
+}
+
+/* ---------- Keyboard shortcuts ---------- */
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key,n='12345'.indexOf(k);
+  if(view==='learn'&&lr&&lr.step&&!lr.fb&&lr.step.k==='mc'&&n>=0&&n<lr.step.opts.length)learnAnswer(n);
+  else if(view==='quiz'&&qz&&qz.started&&qz.i<qz.items.length){
+    var it=qz.items[qz.i];
+    if(qz.picked===null&&n>=0&&n<it.opts.length)pick(n);
+    else if(qz.picked!==null&&(k==='Enter'||k===' ')){e.preventDefault();qz.i++;qz.picked=null;render()}
+  }
+});
+
+/* ---------- Exam plan ---------- */
+function vPlan(){
+  var m=$('#main'),ex=S.exam||{};
+  var h='<div class="box"><h2>Exam date</h2><p><input type="date" id="exd" value="'+esc(ex.date||'')+'" style="padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit" aria-label="Exam date"> <button class="pri" onclick="S.exam={date:$(\'#exd\').value};save();render()">Save date</button></p>';
+  if(!ex.date){m.innerHTML=h+'<p class="mute">Set your exam date and this tab works out how many new cards to learn each day.</p></div>';return}
+  var dl=Math.ceil((new Date(ex.date+'T00:00:00')-new Date())/864e5),cs=S.cards;
+  if(dl<0){m.innerHTML=h+'<p>That date has passed. Set your next exam date.</p></div>';return}
+  var first={};(S.log||[]).forEach(function(x){if(!first[x.i]||x.t<first[x.i])first[x.i]=x.t});
+  var seen=cs.filter(function(c){return first[c.id]||c.reps>0}).length,un=cs.length-seen,due=cs.filter(function(c){return c.reps>0&&c.due<=today()}).length;
+  var learnDays=Math.max(1,dl-Math.min(3,Math.floor(dl/5))),need=Math.ceil(un/learnDays);
+  var w=Date.now()-7*864e5,ids=Object.keys(first),pace=Math.round(ids.filter(function(i){return first[i]>=w}).length/7*10)/10;
+  var t0=new Date();t0.setHours(0,0,0,0);var newToday=ids.filter(function(i){return first[i]>=t0.getTime()}).length;
+  var mast=cs.filter(function(c){return c.interval>=7}).length;
+  var msg=!cs.length?'Add some cards first.':!un?'You have seen every card. Spend your remaining days on reviews and weak spots.':pace>=need?'On track: you are learning new cards faster than the plan needs.':'Behind: you need about '+need+' new cards a day but are averaging '+pace+'.';
+  h+='<div class="stats"><div class="stat"><b>'+dl+'</b>days left</div><div class="stat"><b>'+un+'</b>cards not yet seen</div><div class="stat"><b>'+need+'</b>new cards a day needed</div><div class="stat"><b>'+newToday+' / '+need+'</b>new cards today</div><div class="stat"><b>'+due+'</b>reviews due</div><div class="stat"><b>'+(pct(mast,cs.length)||0)+'%</b>well known</div></div>';
+  h+='<p><strong>'+msg+'</strong></p><p class="mute">The plan keeps the last few days free for revision. Pace is your 7-day average. Well known means a review gap of a week or more.</p><button class="pri" onclick="go(\'study\')">Start today</button></div>';
+  m.innerHTML=h;
+}
+
+/* ---------- Tags in Progress ---------- */
+function tagBox(){
+  var mp={};
+  logsFor(stp,Date.now()-30*864e5).forEach(function(x){var c=byId(x.i);if(!c||!c.tags)return;c.tags.forEach(function(t){var e=mp[t]||(mp[t]={n:0,c:0});e.n++;e.c+=x.o})});
+  var ks=Object.keys(mp).sort(function(a,b){return mp[a].c/mp[a].n-mp[b].c/mp[b].n});
+  if(!ks.length)return;
+  $('#main').insertAdjacentHTML('beforeend','<div class="box" style="margin-top:14px"><h2>Tags, last 30 days</h2><div class="list">'+ks.map(function(t){var e=mp[t];return '<div class="item"><div style="flex:1"><strong>#'+esc(t)+'</strong><small>'+e.n+' answers</small></div><div style="width:45%"><div class="prog" style="margin:4px 0"><i style="width:'+pct(e.c,e.n)+'%"></i></div><small>'+pct(e.c,e.n)+'% correct</small></div></div>'}).join('')+'</div></div>');
+}
+
+/* ---------- AI: notes upload, multiple choice generation, duplicate check ---------- */
+var gimgs=[];
+function loadNotes(inp){
+  var fs=[].slice.call(inp.files),g=$('#gmsg'),txt='',todo=fs.length;gimgs=[];
+  if(!todo)return;g.textContent='Reading files...';
+  fs.forEach(function(f){
+    var done=function(s){if(s)txt+=s+'\n\n';if(--todo===0){$('#gsrc').value=($('#gsrc').value+'\n'+txt).trim().slice(0,40000);g.textContent=(txt?'Notes added. ':'')+(gimgs.length?gimgs.length+' image(s) attached. ':'')+'Press Generate.'}};
+    if(/^image\//.test(f.type)){gimgs.push(f);done('')}
+    else if(/\.pdf$/i.test(f.name)||f.type==='application/pdf')readPdf(f,done);
+    else{var r=new FileReader();r.onload=function(){done(String(r.result))};r.readAsText(f)}
+  });
+}
+function readPdf(f,done){
+  function run(){
+    var L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    f.arrayBuffer().then(function(b){return L.getDocument({data:b}).promise}).then(async function(d){
+      var s='';for(var p=1;p<=Math.min(d.numPages,60);p++){var pg=await d.getPage(p),tc=await pg.getTextContent();s+=tc.items.map(function(x){return x.str}).join(' ')+'\n'}
+      done(s);
+    }).catch(function(){$('#gmsg').textContent='Could not read that PDF. Paste its text or upload screenshots of the pages.';done('')});
+  }
+  if(window.pdfjsLib)return run();
+  var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=run;
+  sc.onerror=function(){$('#gmsg').textContent='The PDF reader could not load. Paste the text instead.';done('')};document.head.appendChild(sc);
+}
+async function genCards(){
+  var t=$('#gsrc').value.trim(),n=Math.max(1,Math.min(30,parseInt($('#gn').value)||10)),g=$('#gmsg'),mc=$('#gmc')&&$('#gmc').checked,o={cache:false};
+  if(!t&&!gimgs.length){g.textContent='Enter a topic or notes first, or upload a file.';return}
+  g.textContent='Generating...';
+  try{
+    if(gimgs.length){var lim=await sp.limits();if(!lim.images){g.textContent='Image upload is not available here.';return}o.images=gimgs}
+    var r=await sp.json('Create '+n+' accurate flashcards for a psychology exam from the notes, topic or images below. Return ONLY a JSON array of objects with "q" (term or question) and "a" (concise answer)'+(mc?', and "wrong" (an array of exactly 3 plausible but incorrect answers a student might confuse with the right one)':'')+'.\n\n'+t,o);
+    gen=(Array.isArray(r)?r:[]).filter(function(x){return x&&x.q&&x.a});
+    g.textContent=gen.length?'Review the cards, then add them.':'No cards came back. Try again.';drawGen();
+  }catch(e){g.textContent=aiErr(e)}
+}
+function drawGen(){
+  var el=$('#gout');if(!el||!gen.length){if(el)el.innerHTML='';return}
+  el.innerHTML='<div class="list">'+gen.map(function(c,i){
+    var dup=S.cards.some(function(x){return x.deck===S.deck&&norm(x.q)===norm(String(c.q))});
+    return '<div class="item"><div>'+(dup?'<span class="tag">Possible duplicate</span>':'')+esc(c.q)+'<small>'+esc(c.a)+(Array.isArray(c.wrong)?' | wrong: '+esc(c.wrong.join(', ')):'')+'</small></div><button onclick="gen.splice('+i+',1);drawGen()">Remove</button></div>'}).join('')+'</div><p><button class="pri" onclick="addGen()">Add '+gen.length+' cards to '+esc(S.deck)+'</button></p>';
+}
+function addGen(){
+  var k=0,sk=0;
+  gen.forEach(function(c){
+    if(S.cards.some(function(x){return x.deck===S.deck&&norm(x.q)===norm(String(c.q))})){sk++;return}
+    if(Array.isArray(c.wrong)&&c.wrong.length>=2){var o=shuf([String(c.a)].concat(c.wrong.slice(0,3).map(String)));S.cards.push(newCard({type:'mc',q:String(c.q),opts:o,correct:o.indexOf(String(c.a))}))}
+    else S.cards.push(newCard({q:String(c.q),a:String(c.a)}));
+    k++;
+  });
+  gen=[];save();st=null;render();$('#gmsg').textContent='Added '+k+' cards'+(sk?' ('+sk+' duplicates skipped)':'')+'.';
+}
+
+/* ---------- Round 3: tag filter, near-duplicates, cloze reveal, Anki cloze fix, accessibility ---------- */
+var _dc=deckCards;
+deckCards=function(){var a=_dc();return S.tag&&view!=='data'?a.filter(function(c){return(c.tags||[]).indexOf(S.tag)>=0}):a};
+function paintTag(){
+  var old=$('#tagsel');if(old)old.remove();
+  var tg=[];S.cards.forEach(function(c){if(c.deck===S.deck)(c.tags||[]).forEach(function(t){if(tg.indexOf(t)<0)tg.push(t)})});
+  if(S.tag&&tg.indexOf(S.tag)<0)S.tag='';
+  if(!tg.length)return;
+  var s=document.createElement('select');s.id='tagsel';s.setAttribute('aria-label','Filter by tag');
+  s.innerHTML='<option value="">All tags</option>'+tg.sort().map(function(t){return'<option'+(t===S.tag?' selected':'')+'>'+esc(t)+'</option>'}).join('');
+  s.onchange=function(){S.tag=s.value;save();st=null;qz=null;lr=null;te=null;mt=null;render()};
+  $('#sync').parentNode.insertBefore(s,$('#sync'));
+}
+var _r3=render;render=function(){_r3();paintTag();var t=document.querySelector('#tabs .on');if(t)t.id='curtab'};
+var _go3=go;go=function(v){_go3(v);var m=$('#main');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})};
+function toks(s){return norm(s).split(' ').filter(function(w){return w.length>2})}
+function near(a,b){
+  var x=toks(a),y=toks(b);if(x.length<3||y.length<3)return norm(a)===norm(b);
+  var i=x.filter(function(w){return y.indexOf(w)>=0}).length;return i/(x.length+y.length-i)>=.7;
+}
+function similar(q){return S.cards.filter(function(c){return c.deck===S.deck&&near(c.q,q)})[0]}
+var _add3=addCard;
+addCard=function(){
+  var f=$('#fq'),q=f?f.value.trim():'',sim=q&&similar(q),n0=S.cards.length;
+  _add3();
+  var m=$('#msg');if(sim&&S.cards.length>n0&&m&&norm(sim.q)!==norm(q))m.textContent='Added. Similar to an existing card: "'+sim.q.slice(0,60)+'".';
+};
+drawGen=function(){
+  var el=$('#gout');if(!el||!gen.length){if(el)el.innerHTML='';return}
+  el.innerHTML='<div class="list">'+gen.map(function(c,i){
+    var d=similar(String(c.q));
+    return '<div class="item"><div>'+(d?'<span class="tag">'+(norm(d.q)===norm(String(c.q))?'Duplicate, will be skipped':'Similar to an existing card')+'</span>':'')+esc(c.q)+'<small>'+esc(c.a)+(Array.isArray(c.wrong)?' | wrong: '+esc(c.wrong.join(', ')):'')+'</small></div><button onclick="gen.splice('+i+',1);drawGen()">Remove</button></div>'}).join('')+'</div><p><button class="pri" onclick="addGen()">Add '+gen.length+' cards to '+esc(S.deck)+'</button></p>';
+};
+var _vs3=vStudy;
+vStudy=function(){
+  _vs3();
+  var c=st&&st.q.length&&byId(st.q[0]),a=document.querySelector('.face .ans');
+  if(c&&c.cl&&st.show&&a)a.innerHTML=esc(c.cl).replace(/\{\{(.+?)\}\}/g,'<mark>$1</mark>');
+};
+var _di3=doImport;
+doImport=function(){
+  var ta=$('#imp'),t=ta.value;
+  if(t.trim()[0]!=='['&&/\{\{c\d+::/.test(t)){
+    var n=0,rest=[];
+    t.split(/\r?\n/).forEach(function(l){
+      if(/\{\{c\d+::/.test(l)){
+        var p=l.indexOf('\t')>=0?l.split('\t')[0]:l,txt=p.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\{\{c\d+::(.*?)(::.*?)?\}\}/g,'{{$1}}').trim(),cl=toCl(txt);
+        if(cl){S.cards.push(cl);n++}
+      }else rest.push(l);
+    });
+    ta.value=rest.join('\n').trim();
+    if(ta.value)_di3();else $('#imsg').textContent='';
+    save();st=null;var im=$('#imsg');if(im)im.textContent=(im.textContent?im.textContent+' ':'')+n+' cloze cards imported.';
+    return;
+  }
+  _di3();
+};
+document.addEventListener('keydown',function(e){
+  if(view==='test'&&te&&!te.done&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();gradeTest()}
+  var t=e.target;
+  if(t&&t.closest&&t.closest('#tabs')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    var ix=TABS.map(function(x){return x[0]}).indexOf(view),nx=TABS[(ix+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];
+    go(nx);var b=document.querySelector('#tabs .on');if(b)b.focus();
+  }
+});
+(function(){var s=document.createElement('style');s.textContent='mark{background:var(--okbg);color:var(--ok);padding:0 3px;border-radius:4px}#main:focus{outline:none}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}';document.head.appendChild(s)})();
+
+/* ---------- Round 4: daily limits, interval previews, undo rating, explanations ---------- */
+function isNew(c){return !c.sd&&!c.reps}
+function dayc(){if(!S.day||S.day.d!==today())S.day={d:today(),nw:0,rv:0};return S.day}
+buildStudy=function(all){
+  var t=today(),L=S.lim||{nw:20,rv:100},d=dayc(),cs=deckCards().filter(function(c){return all||c.due<=t}),
+    nw=shuf(cs.filter(isNew)),rv=shuf(cs.filter(function(c){return!isNew(c)})),held=0;
+  if(!all){var a=Math.max(0,L.nw-d.nw),b=Math.max(0,L.rv-d.rv);held=Math.max(0,nw.length-a)+Math.max(0,rv.length-b);nw=nw.slice(0,a);rv=rv.slice(0,b)}
+  st={q:shuf(nw.concat(rv)).map(function(c){return c.id}),show:false,total:0,held:held,cnt:{}};st.total=st.q.length;
+};
+var _rate4=rate;
+rate=function(g){
+  var c=st&&st.q.length&&byId(st.q[0]);if(!c)return _rate4(g);
+  var d=dayc();
+  st.last={id:c.id,f:{ease:c.ease,interval:c.interval,reps:c.reps,due:c.due,sd:c.sd,n:c.n,w:c.w},q:st.q.slice(),day:JSON.stringify(d),cnt:JSON.stringify(st.cnt),le:(S.log||[]).length};
+  if(!st.cnt[c.id]){st.cnt[c.id]=1;if(isNew(c))d.nw++;else d.rv++}
+  if(!c.sd)c.sd=today();
+  _rate4(g);
+};
+function undoRate(){
+  var l=st&&st.last;if(!l)return;var c=byId(l.id);if(!c)return;
+  Object.keys(l.f).forEach(function(k){if(l.f[k]===undefined)delete c[k];else c[k]=l.f[k]});
+  S.day=JSON.parse(l.day);st.cnt=JSON.parse(l.cnt);if(S.log&&S.log.length>l.le)S.log.length=l.le;
+  st.q=l.q;st.show=false;st.last=null;save();render();
+}
+function ivl(d){return d<=1?'1d':d<30?d+'d':Math.round(d/30)+'mo'}
+function preview(c,g){
+  if(g===0)return'soon';
+  var i=c.interval,r=c.reps,e=c.ease;
+  return ivl(g===1?Math.max(1,Math.round(i*1.2)):g===2?(r===0?1:r===1?3:Math.round(i*e)):(r===0?4:Math.round(Math.max(1,i)*e*1.3)));
+}
+var _vs4=vStudy;
+vStudy=function(){
+  _vs4();var m=$('#main');
+  if(st&&!st.q.length&&st.held){
+    m.innerHTML='<div class="box"><h2>Daily limit reached</h2><p class="mute">'+st.held+' more cards are due but held back by your daily limits. You can change the limits in the Exam plan tab.</p><button class="pri" onclick="moreCards()">Study 10 more new and 50 more reviews</button></div>';return;
+  }
+  var c=st&&st.q.length&&byId(st.q[0]);if(!c)return;
+  var bs=m.querySelectorAll('.rate button');
+  if(st.show&&bs.length===4)bs.forEach(function(b,i){var s=b.querySelector('small');if(s)s.textContent=(i+1)+' · '+preview(c,i)});
+  if(st.show&&c.ex)m.querySelector('.face').insertAdjacentHTML('beforeend','<div class="mute" style="margin-top:10px">'+esc(c.ex)+'</div>');
+  var bar=m.querySelector('.box .bar');
+  if(bar&&st.last)bar.insertAdjacentHTML('beforeend','<button onclick="undoRate()" aria-label="Undo last rating">↶ Undo</button>');
+  if(st.held)m.insertAdjacentHTML('beforeend','<p class="mute">'+st.held+' more due are held back by your daily limits (Exam plan tab).</p>');
+};
+function moreCards(){var d=dayc();d.nw=Math.max(0,d.nw-10);d.rv=Math.max(0,d.rv-50);save();buildStudy();render()}
+document.addEventListener('keydown',function(e){
+  if(view==='study'&&st&&st.last&&e.key==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undoRate()}
+});
+var _vp4=vPlan;
+vPlan=function(){
+  _vp4();var L=S.lim||{nw:20,rv:100};
+  $('#main').insertAdjacentHTML('beforeend','<div class="box" style="margin-top:14px"><h2>Daily limits (Study tab)</h2><p class="mute">Caps how many new cards and reviews Study shows each day. Extra due cards wait until tomorrow.</p><p>New cards per day <input type="text" id="lnw" value="'+L.nw+'" style="width:70px"> Reviews per day <input type="text" id="lrv" value="'+L.rv+'" style="width:70px"></p><button class="pri" onclick="saveLim()">Save limits</button> <span id="lmsg" class="mute"></span></div>');
+};
+function saveLim(){
+  var a=parseInt($('#lnw').value),b=parseInt($('#lrv').value);
+  S.lim={nw:isNaN(a)?20:Math.max(0,a),rv:isNaN(b)?100:Math.max(0,b)};save();st=null;$('#lmsg').textContent='Saved.';
+}
+/* explanation field */
+var _vc4=vCards;
+vCards=function(){
+  _vc4();if(editId||!$('#ftags'))return;
+  $('#ftags').parentNode.insertAdjacentHTML('beforebegin','<p><textarea id="fex" style="min-height:56px" placeholder="Explanation or mnemonic, shown after you answer (optional)" aria-label="Explanation"></textarea></p>');
+};
+var _add4=addCard;
+addCard=function(){
+  var f=$('#fex'),ex=f?f.value.trim():'',n0=S.cards.length;
+  _add4();
+  if(ex&&S.cards.length>n0){S.cards[S.cards.length-1].ex=ex;save()}
+};
+var _ve4=vEdit;
+vEdit=function(){
+  _ve4();var c=byId(editId);
+  $('#etags').parentNode.insertAdjacentHTML('beforebegin','<p><label class="mute" for="eex">Explanation or mnemonic (optional)</label><textarea id="eex" style="min-height:56px">'+esc(c.ex||'')+'</textarea></p>');
+};
+var _se4=saveEdit;
+saveEdit=function(){
+  var id=editId,e=$('#eex'),v=e?e.value.trim():'';
+  _se4();
+  if(editId===null&&id){var c=byId(id);if(c){if(v)c.ex=v;else delete c.ex;save()}}
+};
+var _vl4=vLearn;
+vLearn=function(){
+  _vl4();
+  if(lr&&lr.fb&&lr.step&&lr.step.c.ex){var b=document.querySelector('#main .box button[onclick="learnNext()"]');if(b)b.insertAdjacentHTML('beforebegin','<p class="mute" style="white-space:pre-wrap">'+esc(lr.step.c.ex)+'</p>')}
+};
+var _vq4=vQuiz;
+vQuiz=function(){
+  _vq4();
+  if(qz&&qz.started&&qz.i<qz.items.length&&qz.picked!==null){var c=qz.items[qz.i].c;if(c.ex){var bs=document.querySelectorAll('#main .box button.pri');if(bs.length)bs[bs.length-1].insertAdjacentHTML('beforebegin','<p class="mute" style="white-space:pre-wrap">'+esc(c.ex)+'</p>')}}
+};
+var _vt4=vTest;
+vTest=function(){
+  _vt4();
+  if(te&&te.done)document.querySelectorAll('#main .q').forEach(function(q,i){var it=te.items[i];if(it&&it.c.ex)q.insertAdjacentHTML('beforeend','<div class="mute" style="margin-top:6px;white-space:pre-wrap">'+esc(it.c.ex)+'</div>')});
+};
+
+render();
+</script></body></html>
