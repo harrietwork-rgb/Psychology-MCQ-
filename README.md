@@ -9,7 +9,7 @@ Anki-style multiple-choice study app: FSRS-style spaced repetition, tags, images
 ## Make a standalone app (.exe)
 1. Open a terminal in this folder (type `cmd` in the folder's address bar).
 2. Run `npm install` (once), then `npm run package`.
-3. Open `dist\PsychologyMCQ-win32-x64\MCQStudyPrep.exe`. Right-click it to pin to the taskbar or Start.
+3. Open `dist\PsychologyMCQ-win32-x64\PsychologyMCQ.exe`. Right-click it to pin to the taskbar or Start.
 
 ## Just use a browser instead
 Double-click `index.html`. Progress is then stored in that browser.
